@@ -1,0 +1,20 @@
+{
+  "url": "https://leantokens-indol.vercel.app/",
+  "checked": "2026-12-21",
+  "tool": "Lighthouse 13.9.1",
+  "form_factor": "mobile (Moto G Power emulation, Lighthouse default)",
+  "scores": {
+    "performance": 96,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "metrics": {
+    "first_contentful_paint": "1.9\u00a0s",
+    "largest_contentful_paint": "1.9\u00a0s",
+    "total_blocking_time": "30\u00a0ms",
+    "cumulative_layout_shift": "0",
+    "speed_index": "4.0\u00a0s",
+    "interactive": "3.2\u00a0s"
+  }
+}

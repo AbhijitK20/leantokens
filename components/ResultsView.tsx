@@ -71,10 +71,10 @@ export function ResultsView({
       <section className="meterline-callout" aria-labelledby="meterline-heading">
         <div>
           <p className="callout-label">Meterline committed capacity</p>
-          <h3 id="meterline-heading">
+          <h2 id="meterline-heading">
             Take another {formatUsd(totals.meterline.extraMonthlyUsd)}/mo off
             the optimised bill.
-          </h3>
+          </h2>
           <p>
             Meterline sells committed-use API capacity at a flat 20% below list
             price. On this workload that is{" "}
@@ -163,7 +163,7 @@ export function ResultsView({
                 type="button"
                 className="copy-btn"
                 onClick={copyLink}
-                aria-label="Copy public report link"
+                title="Copy the public report URL"
               >
                 {copied ? <CheckIcon width={14} height={14} /> : <CopyIcon width={14} height={14} />}
                 {copied ? "Copied" : "Copy link"}

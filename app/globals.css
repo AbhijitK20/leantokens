@@ -1468,6 +1468,7 @@ select.field-control {
   margin-top: 34px;
 }
 
+.report-section > h2,
 .report-section > h3 {
   font-family: var(--font-display);
   font-size: clamp(23px, 2.5vw, 31px);
@@ -1685,7 +1686,7 @@ select.field-control {
   gap: 8px 16px;
 }
 
-.result-line-head h4 {
+.result-line-head h3 {
   font-family: var(--font-display);
   font-size: 22px;
   letter-spacing: -0.025em;
@@ -1896,7 +1897,7 @@ select.field-control {
   color: var(--lime);
 }
 
-.meterline-callout h3 {
+.meterline-callout h2 {
   margin-top: 8px;
   font-family: var(--font-display);
   font-size: clamp(24px, 2.8vw, 34px);

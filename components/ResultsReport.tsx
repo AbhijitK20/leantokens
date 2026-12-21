@@ -131,7 +131,7 @@ function LineBreakdown({ line }: { line: LineResult }) {
   return (
     <article className="result-line">
       <div className="result-line-head">
-        <h4>{line.name}</h4>
+        <h3>{line.name}</h3>
         <div className="result-tags">
           <span className="tag">{TASK_LABELS[line.taskType]}</span>
           <span className="tag">{QUALITY_LABELS[line.qualityRequirement]}</span>
@@ -268,7 +268,7 @@ export function ResultsReport({ report, callout }: ResultsReportProps) {
       {callout}
 
       <section className="report-section" aria-labelledby="levers-heading">
-        <h3 id="levers-heading">Where the savings come from</h3>
+        <h2 id="levers-heading">Where the savings come from</h2>
         <p className="section-sub">
           Four deterministic levers, applied in order. No dollar is discounted
           twice: caching and batch only act on the model that actually serves
@@ -278,7 +278,7 @@ export function ResultsReport({ report, callout }: ResultsReportProps) {
       </section>
 
       <section className="report-section" aria-labelledby="lines-heading">
-        <h3 id="lines-heading">Line-by-line rewrite</h3>
+        <h2 id="lines-heading">Line-by-line rewrite</h2>
         <p className="section-sub">
           {report.lineCount} workload {report.lineCount === 1 ? "line" : "lines"}.
           Each recommendation names the cheapest eligible model for your stated

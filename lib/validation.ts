@@ -1,16 +1,24 @@
 import { z } from "zod";
 import { modelExists } from "./models";
 import {
+  MAX_INTAKE_CHARS,
+  MAX_INTAKE_LINES,
+  MAX_LINES,
+  MIN_INTAKE_CHARS,
+} from "./limits";
+import {
   PROVIDERS,
   QUALITY_REQUIREMENTS,
   TASK_TYPES,
   type WorkloadLineInput,
 } from "./types";
 
-export const MAX_LINES = 8;
-export const MAX_INTAKE_LINES = 5;
-export const MIN_INTAKE_CHARS = 20;
-export const MAX_INTAKE_CHARS = 1200;
+export {
+  MAX_INTAKE_CHARS,
+  MAX_INTAKE_LINES,
+  MAX_LINES,
+  MIN_INTAKE_CHARS,
+};
 
 const modelIdSchema = z
   .string()

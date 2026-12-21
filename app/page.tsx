@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AuditBuilder } from "@/components/AuditBuilder";
+import { AuditBuilderLoader } from "@/components/AuditBuilderLoader";
 import { formatNumber, formatUsd } from "@/lib/format";
 import { runAudit } from "@/lib/engine";
 import { DEMO_LINES } from "@/lib/sample";
@@ -222,7 +222,7 @@ export default function HomePage() {
                 result gets a shareable public link.
               </p>
             </div>
-            <AuditBuilder />
+            <AuditBuilderLoader />
           </div>
         </div>
       </section>
@@ -300,7 +300,7 @@ export default function HomePage() {
               <div className="ledger-row">
                 <span className="ledger-num">1</span>
                 <div>
-                  <h4>Swap the model</h4>
+                  <span className="ledger-step-title">Swap the model</span>
                   <p>
                     Cheapest catalog model whose task-specific tier clears your
                     bar; current model stays if it already wins.
@@ -311,7 +311,7 @@ export default function HomePage() {
               <div className="ledger-row">
                 <span className="ledger-num">2</span>
                 <div>
-                  <h4>Cache the repeated prefix</h4>
+                  <span className="ledger-step-title">Cache the repeated prefix</span>
                   <p>
                     Cacheable share of input × (input price − cache-read price)
                     at the chosen model.
@@ -322,7 +322,7 @@ export default function HomePage() {
               <div className="ledger-row">
                 <span className="ledger-num">3</span>
                 <div>
-                  <h4>Batch what can wait</h4>
+                  <span className="ledger-step-title">Batch what can wait</span>
                   <p>
                     Provider batch discount on the batchable share of whatever
                     remains after caching.
@@ -333,7 +333,7 @@ export default function HomePage() {
               <div className="ledger-row">
                 <span className="ledger-num">4</span>
                 <div>
-                  <h4>Route the easy slice</h4>
+                  <span className="ledger-step-title">Route the easy slice</span>
                   <p>
                     A stated share of simple requests moves to the cheapest small
                     model; the hard rest stays on the recommended model.

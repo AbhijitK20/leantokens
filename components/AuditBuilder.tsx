@@ -4,13 +4,12 @@ import { useEffect, useState, type ChangeEvent } from "react";
 import { MODELS_BY_PROVIDER, modelExists, modelRoleLabel } from "@/lib/models";
 import { DEMO_LINES, SAMPLE_DESCRIPTION } from "@/lib/sample";
 import {
-  FIELD_NAMES,
   MAX_INTAKE_CHARS,
   MAX_LINES,
   MIN_INTAKE_CHARS,
-  parseWorkload,
-  type IntakeResponse,
-} from "@/lib/validation";
+} from "@/lib/limits";
+import type { IntakeResponse } from "@/lib/validation";
+import { FIELD_NAMES } from "@/lib/validation";
 import {
   QUALITY_HINTS,
   QUALITY_LABELS,
@@ -195,6 +194,51 @@ function parsePersisted(raw: string): PersistedState | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * Lightweight client-side mirror of the Zod workload checks. The server still
+ * re-validates with Zod (lib/validation.ts); keeping Zod out of this client
+ * chunk removes ~30 kB of parse/hydration work from the landing page.
+ */
+function validateDraftLines(lines: DraftLine[]): string[] {
+  const errors: string[] = [];
+  if (lines.length === 0) {
+    errors.push("Add at least one workload line.");
+    return errors;
+  }
+  if (lines.length > MAX_LINES) {
+    errors.push(`This free audit supports up to ${MAX_LINES} lines.`);
+  }
+  lines.forEach((line, index) => {
+    const label = `Line ${index + 1}`;
+    if (!line.name.trim()) errors.push(`${label}: give this line a name.`);
+    if (!modelExists(line.modelId)) {
+      errors.push(`${label}: choose a model from the catalog.`);
+    }
+    if (!Number.isInteger(line.requestsPerMonth) || line.requestsPerMonth < 1) {
+      errors.push(`${label}: requests per month must be a whole number ≥ 1.`);
+    } else if (line.requestsPerMonth > 500_000_000) {
+      errors.push(`${label}: requests per month is outside the free tool's range.`);
+    }
+    if (!Number.isInteger(line.avgInputTokens) || line.avgInputTokens < 1) {
+      errors.push(`${label}: average input tokens must be a whole number ≥ 1.`);
+    } else if (line.avgInputTokens > 2_000_000) {
+      errors.push(`${label}: input tokens are capped at 2,000,000 per request.`);
+    }
+    if (!Number.isInteger(line.avgOutputTokens) || line.avgOutputTokens < 1) {
+      errors.push(`${label}: average output tokens must be a whole number ≥ 1.`);
+    } else if (line.avgOutputTokens > 1_000_000) {
+      errors.push(`${label}: output tokens are capped at 1,000,000 per request.`);
+    }
+    if (line.cacheableShare < 0 || line.cacheableShare > 1) {
+      errors.push(`${label}: cacheable share must be between 0% and 100%.`);
+    }
+    if (line.batchableShare < 0 || line.batchableShare > 1) {
+      errors.push(`${label}: batchable share must be between 0% and 100%.`);
+    }
+  });
+  return errors;
 }
 
 function stripDraftLine(line: DraftLine): WorkloadLineInput {
@@ -690,9 +734,9 @@ export function AuditBuilder() {
   async function handleCalculate() {
     if (status === "calculating") return;
     const payload = state.lines.map(stripDraftLine);
-    const checked = parseWorkload({ lines: payload });
-    if (!checked.ok) {
-      setFormErrors(checked.errors.slice(0, 6));
+    const errors = validateDraftLines(state.lines);
+    if (errors.length > 0) {
+      setFormErrors(errors.slice(0, 6));
       window.setTimeout(() => {
         document
           .getElementById("builder-error")

@@ -150,31 +150,33 @@ export function LeverChart({ report }: LeverChartProps) {
         </p>
       </div>
 
-      <table className="sr-only">
-        <caption>How much each lever contributes per month</caption>
-        <thead>
-          <tr>
-            <th scope="col">Lever</th>
-            <th scope="col">Monthly contribution (USD)</th>
-          </tr>
-        </thead>
-        <tbody>
-          {levers.map((lever) => (
-            <tr key={lever.key}>
-              <th scope="row">{lever.label}</th>
-              <td>{lever.value.toFixed(2)}</td>
+      <div className="sr-only">
+        <table>
+          <caption>How much each lever contributes per month</caption>
+          <thead>
+            <tr>
+              <th scope="col">Lever</th>
+              <th scope="col">Monthly contribution (USD)</th>
             </tr>
-          ))}
-          <tr>
-            <th scope="row">Current monthly spend</th>
-            <td>{current.toFixed(2)}</td>
-          </tr>
-          <tr>
-            <th scope="row">Optimised monthly spend</th>
-            <td>{totals.optimizedMonthlyUsd.toFixed(2)}</td>
-          </tr>
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {levers.map((lever) => (
+              <tr key={lever.key}>
+                <th scope="row">{lever.label}</th>
+                <td>{lever.value.toFixed(2)}</td>
+              </tr>
+            ))}
+            <tr>
+              <th scope="row">Current monthly spend</th>
+              <td>{current.toFixed(2)}</td>
+            </tr>
+            <tr>
+              <th scope="row">Optimised monthly spend</th>
+              <td>{totals.optimizedMonthlyUsd.toFixed(2)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

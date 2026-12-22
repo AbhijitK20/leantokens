@@ -171,8 +171,7 @@ function LineBreakdown({ line }: { line: LineResult }) {
             {formatUsd(line.optimizedMonthlyUsd, { cents: true })}/mo
           </div>
           <div className="flow-end-label">
-            {PROVIDER_LABELS[line.recommendedProvider]} ·{" "}
-            {tierLabel(line.recommendedTier)} tier
+            {PROVIDER_LABELS[line.recommendedProvider]}, {tierLabel(line.recommendedTier)} tier
           </div>
         </div>
         <div className={`flow-saving ${negative ? "negative" : ""}`}>

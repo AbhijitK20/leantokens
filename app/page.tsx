@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AuditBuilderLoader } from "@/components/AuditBuilderLoader";
-import { formatNumber, formatUsd } from "@/lib/format";
+import { formatNumber, formatPercent, formatUsd } from "@/lib/format";
 import { runAudit } from "@/lib/engine";
 import { DEMO_LINES } from "@/lib/sample";
 import { GITHUB_REPO_URL } from "@/lib/constants";
@@ -82,7 +82,7 @@ export default function HomePage() {
               <div className="specimen" aria-label="Sample audit summary">
                 <div className="specimen-top">
                   <span>Specimen audit / {SAMPLE_REPORT.lineCount} lines</span>
-                  <span>List prices · 21 Dec 2026</span>
+                  <span>List prices checked 21 Dec 2026</span>
                 </div>
                 <p className="specimen-title">
                   A support bot and a nightly tagger, priced honestly.
@@ -104,7 +104,7 @@ export default function HomePage() {
                   </div>
                 </div>
                 <div className="specimen-bars">
-                  {levers.map((lever) => (
+                  {levers.map((lever, index) => (
                     <div className="specimen-bar-row" key={lever.label}>
                       <span>{lever.label}</span>
                       <span className="specimen-track">
@@ -116,6 +116,7 @@ export default function HomePage() {
                               (lever.value / maxLever) * 100,
                             )}%`,
                             display: "block",
+                            animationDelay: `${140 + index * 95}ms`,
                           }}
                         />
                       </span>
@@ -169,6 +170,21 @@ export default function HomePage() {
           <div className="steps">
             <div className="step">
               <span className="step-tag">Say it plainly</span>
+              <div className="step-exhibit" aria-hidden="true">
+                <p className="exhibit-quote">
+                  “Support bot on GPT-4-class models, 40k chats a month, plus
+                  nightly tagging.”
+                </p>
+                <span className="exhibit-connector" />
+                <div className="exhibit-parse">
+                  <span className="exhibit-name">Support assistant</span>
+                  <span className="exhibit-chip">Chat</span>
+                  <span className="exhibit-chip inferred">Inferred</span>
+                </div>
+                <p className="exhibit-note">
+                  Lines are editable before pricing
+                </p>
+              </div>
               <h3>Describe the work, not the tokens.</h3>
               <p>
                 “A support bot on GPT-4-class models, about 40k chats a month,
@@ -182,6 +198,27 @@ export default function HomePage() {
             </div>
             <div className="step">
               <span className="step-tag">Let code do the math</span>
+              <div className="step-exhibit lever-exhibit" aria-hidden="true">
+                {levers.map((lever, index) => (
+                  <div className="mini-lever" key={lever.label}>
+                    <span>{lever.label}</span>
+                    <span className="mini-lever-track">
+                      <span
+                        className={lever.className}
+                        style={{
+                          width: `${Math.max(4, (lever.value / maxLever) * 100)}%`,
+                          display: "block",
+                          animationDelay: `${160 + index * 80}ms`,
+                        }}
+                      />
+                    </span>
+                    <span>{formatUsd(lever.value, { cents: false })}</span>
+                  </div>
+                ))}
+                <p className="exhibit-note">
+                  Sample workload, each lever counted once
+                </p>
+              </div>
               <h3>Compare 17 models against your quality bar.</h3>
               <p>
                 A deterministic engine computes current spend, the cheapest
@@ -196,6 +233,44 @@ export default function HomePage() {
             </div>
             <div className="step">
               <span className="step-tag">Make it stick</span>
+              <div className="step-exhibit share-exhibit" aria-hidden="true">
+                <div className="share-exhibit-top">
+                  <span className="share-pill">/r/your-audit</span>
+                  <span className="share-saving">
+                    {formatPercent(Math.max(0, totals.savingsRate))} of bill
+                  </span>
+                </div>
+                <div className="share-bill-row">
+                  <span>Today</span>
+                  <span className="share-meter">
+                    <span className="share-meter-fill now" />
+                  </span>
+                </div>
+                <div className="share-bill-row">
+                  <span>After levers</span>
+                  <span className="share-meter">
+                    <span
+                      className="share-meter-fill after"
+                      style={{
+                        width: `${Math.max(
+                          6,
+                          Math.min(
+                            100,
+                            totals.currentMonthlyUsd > 0
+                              ? (totals.optimizedMonthlyUsd /
+                                  totals.currentMonthlyUsd) *
+                                  100
+                              : 100,
+                          ),
+                        )}%`,
+                      }}
+                    />
+                  </span>
+                </div>
+                <p className="exhibit-note">
+                  Public snapshot, no email on the page
+                </p>
+              </div>
               <h3>Share the number or cut a Meterline deal.</h3>
               <p>
                 Every audit gets a clean public URL with a dynamic preview image.

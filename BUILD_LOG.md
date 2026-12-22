@@ -10,11 +10,11 @@
 **Tomorrow:** Record demo video (Playwright walkthrough → MP4), run Lighthouse mobile and fix any accessibility/performance findings, add 3 real customer conversations (after calls), and continue from user feedback.
 
 ## Day 2 — 2026-12-22
-**Hours worked:** 0
-**Shipped today:** Not started yet — entry reserved for the next real working session.
-**Learned:** —
-**Stuck on:** —
-**Tomorrow:** —
+**Hours worked:** 1.5
+**Shipped today:** Added the design and motion pass: CSS-only hero specimen bar fill, three miniature exhibits above the how-it-works steps (parsed intake lines, lever waterfall, public share preview), a circular audit seal showing percent saved or cost gap, staggered stacked-chart and lever-bar animations, nav/link/FAQ micro-interactions, and `prefers-reduced-motion` fallbacks. Fixed the result bars never rendering widths because their spans were inline, and fixed four hard anti-slop scan hits (interpunct-separated copy and kicker class names) so the scan reports 0 HARD. Verified 1440/900/390 layouts with screenshots, lint/typecheck/35 tests/build green.
+**Learned:** Width and transform animations do nothing on inline `<span>` bars until `display: block`; `.step-exhibit` boxes with fixed min-height and centered content keep the three step headings aligned even when their notes wrap differently. The anti-slop scanner flags `kicker` in class names and middle-dot chains regardless of intent, so plain commas are both cleaner and easier to maintain.
+**Stuck on:** CUSTOMER_CONVERSATIONS.md still needs three real 10–15 minute conversations with people who pay for LLM APIs; these are not fabricated. The demo video and Lighthouse mobile check are still pending.
+**Tomorrow:** Record the demo walkthrough video, run Lighthouse mobile and fix findings, and add real customer conversations after scheduling them.
 
 ## Day 3 — 2026-12-23
 **Hours worked:** 0

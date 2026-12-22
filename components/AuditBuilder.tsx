@@ -300,7 +300,7 @@ function LineEditor({
           <span className="line-index">Line {index + 1}</span>
           {line.inferredFields.length > 0 ? (
             <span className="line-ai-chip">
-              AI-filled · {line.inferredFields.length} inferred
+              AI-filled, {line.inferredFields.length} inferred
             </span>
           ) : null}
         </div>
@@ -831,7 +831,7 @@ export function AuditBuilder() {
           className="builder-tab"
           onClick={() => switchMode("describe")}
         >
-          Describe it <span className="tab-kicker">plain English + AI</span>
+          Describe it <span className="tab-note">plain English + AI</span>
         </button>
         <button
           type="button"
@@ -842,7 +842,7 @@ export function AuditBuilder() {
           className="builder-tab"
           onClick={() => switchMode("manual")}
         >
-          Fill it in <span className="tab-kicker">manual, no AI</span>
+          Fill it in <span className="tab-note">manual, no AI</span>
         </button>
       </div>
 

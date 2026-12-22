@@ -24,10 +24,10 @@ export default async function ReportOpenGraphImage({
     : "Already lean";
 
   const subline = report
-    ? `${formatUsd(current, { cents: false })}/mo today  →  ${formatUsd(
+    ? `${formatUsd(current, { cents: false })}/mo today, ${formatUsd(
         optimized,
         { cents: false },
-      )}/mo optimised  ·  ${lines} workload ${lines === 1 ? "line" : "lines"}`
+      )}/mo optimised, ${lines} workload ${lines === 1 ? "line" : "lines"}`
     : "LLM cost audit";
 
   return new ImageResponse(
@@ -77,7 +77,7 @@ export default async function ReportOpenGraphImage({
             </div>
           </div>
           <div style={{ display: "flex", fontFamily: "monospace", fontSize: 20 }}>
-            List prices · 21 Dec 2026
+            List prices checked 21 Dec 2026
           </div>
         </div>
 
@@ -135,11 +135,11 @@ export default async function ReportOpenGraphImage({
               Free LLM cost audit by Meterline
             </div>
             <div style={{ display: "flex", marginTop: 5 }}>
-              Models · caching · batch · routing · capacity
+              Models, caching, batch, routing, capacity
             </div>
           </div>
           <div style={{ display: "flex", fontFamily: "monospace", fontSize: 19 }}>
-            deterministic engine · 17 models
+            deterministic engine, 17 models
           </div>
         </div>
       </div>

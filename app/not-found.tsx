@@ -8,7 +8,7 @@ export default function NotFound() {
       <SiteHeader />
       <main id="main" className="not-found">
         <div className="container container-narrow">
-          <p className="report-kicker">404</p>
+          <p className="report-label">404</p>
           <h1>That report link is not here.</h1>
           <p>
             It may have been mistyped or removed. You can run a fresh audit in

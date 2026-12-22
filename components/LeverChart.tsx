@@ -81,11 +81,14 @@ export function LeverChart({ report }: LeverChartProps) {
                   )}%`,
                 }}
               />
-              {positiveLevers.map((lever) => (
+              {positiveLevers.map((lever, index) => (
                 <span
                   key={lever.key}
                   className={`stacked-seg ${lever.className}`}
-                  style={{ width: `${(lever.value / current) * 100}%` }}
+                  style={{
+                    width: `${(lever.value / current) * 100}%`,
+                    animationDelay: `${160 + index * 85}ms`,
+                  }}
                 />
               ))}
             </div>
@@ -117,7 +120,7 @@ export function LeverChart({ report }: LeverChartProps) {
       </div>
 
       <div className="lever-rows" aria-hidden="true">
-        {levers.map((lever) => {
+        {levers.map((lever, index) => {
           const width =
             Math.abs(lever.value) < 0.005
               ? 0
@@ -134,7 +137,10 @@ export function LeverChart({ report }: LeverChartProps) {
                   className={`lever-fill ${lever.className} ${
                     negative ? "negative" : ""
                   }`}
-                  style={{ width: `${width}%` }}
+                  style={{
+                    width: `${width}%`,
+                    animationDelay: `${180 + index * 90}ms`,
+                  }}
                 />
               </span>
               <span className={`lever-amount ${negative ? "negative" : ""}`}>

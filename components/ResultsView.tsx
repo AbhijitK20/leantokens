@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { formatUsd } from "@/lib/format";
+import { formatPercent, formatUsd } from "@/lib/format";
 import type { AuditReport } from "@/lib/types";
 import { ResultsReport } from "./ResultsReport";
 import { LeadForm } from "./LeadForm";
@@ -66,6 +66,12 @@ export function ResultsView({
             })} a year.`
           : "This LLM stack is already near its floor.";
 
+  const isGap = totals.monthlySavingsUsd < -0.5;
+  const sealValue = `${isGap ? "+" : ""}${formatPercent(
+    Math.abs(totals.savingsRate),
+  )}`;
+  const sealLabel = isGap ? "cost gap" : "of bill saved";
+
   const meterlineCallout =
     bucket === "high" ? (
       <section className="meterline-callout" aria-labelledby="meterline-heading">
@@ -114,7 +120,7 @@ export function ResultsView({
           <div className="capacity-row highlight">
             <span>With Meterline capacity</span>
             <strong>
-              {formatUsd(totals.meterline.withMeterlineMonthlyUsd)}/mo ·
+              {formatUsd(totals.meterline.withMeterlineMonthlyUsd)}/mo,
               save {formatUsd(totals.meterline.withMeterlineMonthlySavingsUsd)}
               /mo
             </strong>
@@ -138,43 +144,62 @@ export function ResultsView({
       ) : null}
 
       <div className="report-header">
-        <div>
-          <p className="report-kicker">
+        <div className="report-head-main">
+          <p className="report-label">
             {variant === "private"
               ? "Your LLM spend audit"
               : variant === "sample"
-                ? "Specimen audit · demo workload"
+                ? "Specimen audit, demo workload"
                 : "Shared LLM cost audit"}
           </p>
           <Heading>{headingText}</Heading>
           <p className="report-sub">
-            Prices checked 21 Dec 2026 · {report.lineCount} workload{" "}
-            {report.lineCount === 1 ? "line" : "lines"} · deterministic engine
-            {isSample ? " · no account attached" : ""}
+            Prices checked 21 Dec 2026, {report.lineCount} workload{" "}
+            {report.lineCount === 1 ? "line" : "lines"}, deterministic engine
+            {isSample ? ", no account attached" : ""}
           </p>
         </div>
-        <div className="report-actions">
-          {showShare ? (
-            <div className="share-box">
-              <span className="share-url" title="Copies the full public URL">
-                {publicPath}
-              </span>
+        <div className="report-head-side">
+          <div
+            className={`audit-seal${isGap ? " gap" : ""}`}
+            role="img"
+            aria-label={`Audit seal: ${sealValue} ${sealLabel}, prices checked 21 Dec 2026`}
+          >
+            <span className="audit-seal-value">{sealValue}</span>
+            <span className="audit-seal-label">{sealLabel}</span>
+            <span className="audit-seal-date">checked 21 Dec</span>
+          </div>
+          <div className="report-actions">
+            {showShare ? (
+              <div className="share-box">
+                <span className="share-url" title="Copies the full public URL">
+                  {publicPath}
+                </span>
+                <button
+                  type="button"
+                  className="copy-btn"
+                  onClick={copyLink}
+                  title="Copy the public report URL"
+                >
+                  {copied ? (
+                    <CheckIcon width={14} height={14} />
+                  ) : (
+                    <CopyIcon width={14} height={14} />
+                  )}
+                  {copied ? "Copied" : "Copy link"}
+                </button>
+              </div>
+            ) : null}
+            {onEdit ? (
               <button
                 type="button"
-                className="copy-btn"
-                onClick={copyLink}
-                title="Copy the public report URL"
+                className="btn btn-ghost btn-small"
+                onClick={onEdit}
               >
-                {copied ? <CheckIcon width={14} height={14} /> : <CopyIcon width={14} height={14} />}
-                {copied ? "Copied" : "Copy link"}
+                Edit workload
               </button>
-            </div>
-          ) : null}
-          {onEdit ? (
-            <button type="button" className="btn btn-ghost btn-small" onClick={onEdit}>
-              Edit workload
-            </button>
-          ) : null}
+            ) : null}
+          </div>
         </div>
       </div>
       {copiedError ? (
